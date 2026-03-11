@@ -1,0 +1,73 @@
+:root {
+    --vertical: 50%;
+    --horizontal: 50%;
+    --velocidade: 2s;
+}
+
+#tabuleiro{
+    width: 600px;
+    height: 500px;
+    background-color: salmon;
+    border: solid 5px black;
+    position: absolute;
+    top: 50%;
+    left: 5%;
+    transform: translateY(-50%);
+    cursor: grab;
+}
+#tabuleiro:active {
+    cursor:grabbing;
+}
+
+label, h1{
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+#rato{
+    position: absolute;
+    top:var(--vertical) ;
+    left:var(--horizontal) ;
+    transform: translate(-50%, -50%);
+    font-size: 35pt;
+    transition:var(--velocidade) ;
+}
+
+#numeros{
+    position: absolute;
+    top:  50%;
+    left: 70%;
+    transform: translateY(-50);
+ -webkit-text-stroke: 2px black;
+}
+
+label{
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+h1{
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size: 40pt;
+    margin-top: -8px;
+}
+
+@media screen and (max-width: 940px )  {
+    #tabuleiro{
+        width: 400px;
+        height: 400px;
+        top: 5%;
+        left: 50%;
+        transform: translate(-50%, 0%);
+    }
+#numeros{
+    width: 400px;
+    bottom: 5%;
+    left: 50%;
+    transform: translate(-50%, 70%);
+    display: flex;
+    justify-content: space-between;
+   }
+   #rato{
+    font-size: 24pt;
+   }
+}
